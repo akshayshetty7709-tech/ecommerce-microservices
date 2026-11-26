@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Cal Newport Deep Work">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9eef8"/><stop offset="1" stop-color="#d3dcf0"/></linearGradient>
+    <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="486" rx="200" ry="20" fill="url(#sh)"/>
+  
+    <rect x="168" y="62" width="276" height="400" rx="6" fill="#000" opacity=".15" transform="translate(10 8)"/>
+    <rect x="160" y="54" width="276" height="400" rx="6" fill="#243b6b"/>
+    <rect x="160" y="54" width="22" height="400" rx="4" fill="#0f1c38" opacity=".5"/>
+    <rect x="436" y="62" width="12" height="384" fill="#f8fafc"/>
+    <text x="298" y="156" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" fill="#fff" letter-spacing="1">DEEP</text><text x="298" y="200" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#fff" letter-spacing="1">WORK</text>
+    <rect x="218" y="242" width="160" height="5" rx="2.5" fill="#fff" opacity=".7"/>
+  <text x="300" y="540" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1f2937" letter-spacing="2">CAL NEWPORT</text>
+  <text x="300" y="570" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#4b5563">Deep Work</text>
+</svg>

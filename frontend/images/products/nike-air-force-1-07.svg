@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Nike Air Force 1 '07">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f5f9"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient>
+    <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="486" rx="200" ry="20" fill="url(#sh)"/>
+  
+    <path d="M92 408 C92 388 106 380 124 380 L506 380 C534 380 540 402 530 416 C520 430 498 436 474 436 L128 436 C106 436 92 426 92 408 Z" fill="#e5e7eb"/>
+    <path d="M124 380 L124 302 C124 282 140 270 160 270 L212 270 C236 320 282 332 340 336 L452 346 C506 352 536 366 538 380 Z" fill="#fafafa" stroke="#9ca3af" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M200 276 C198 246 218 232 244 236 L272 246 L256 296 Z" fill="#fafafa" stroke="#9ca3af" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M262 286 L296 308 M282 274 L316 298 M302 266 L336 292" stroke="#e5e7eb" stroke-width="7" stroke-linecap="round"/>
+    <path d="M214 360 C260 340 330 344 420 366" fill="none" stroke="#e5e7eb" stroke-width="12" stroke-linecap="round"/>
+    <path d="M92 408 H530" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+  <text x="300" y="540" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1f2937" letter-spacing="2">NIKE</text>
+  <text x="300" y="570" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#4b5563">Air Force 1 '07</text>
+</svg>

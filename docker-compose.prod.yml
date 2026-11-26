@@ -1,0 +1,23 @@
+# Production override: run pre-built images from a registry instead of building on the server.
+#
+#   REGISTRY=ghcr.io/your-user TAG=abc1234 \
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# REGISTRY and TAG are set by the CI/CD pipeline (see README section 10).
+# The server's .env must contain NODE_ENV=production and strong JWT_SECRET / INTERNAL_API_KEY.
+
+services:
+  api-gateway:
+    image: ${REGISTRY:?set REGISTRY}/shopsphere-api-gateway:${TAG:-latest}
+  user-service:
+    image: ${REGISTRY:?set REGISTRY}/shopsphere-user-service:${TAG:-latest}
+  product-service:
+    image: ${REGISTRY:?set REGISTRY}/shopsphere-product-service:${TAG:-latest}
+  cart-service:
+    image: ${REGISTRY:?set REGISTRY}/shopsphere-cart-service:${TAG:-latest}
+  order-service:
+    image: ${REGISTRY:?set REGISTRY}/shopsphere-order-service:${TAG:-latest}
+  payment-service:
+    image: ${REGISTRY:?set REGISTRY}/shopsphere-payment-service:${TAG:-latest}
+  notification-service:
+    image: ${REGISTRY:?set REGISTRY}/shopsphere-notification-service:${TAG:-latest}

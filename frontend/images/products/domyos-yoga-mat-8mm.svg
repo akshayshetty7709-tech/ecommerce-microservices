@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Decathlon Domyos Yoga Mat 8 mm">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efeafd"/><stop offset="1" stop-color="#ddd5f8"/></linearGradient>
+    <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="486" rx="200" ry="20" fill="url(#sh)"/>
+  
+    <rect x="86" y="420" width="428" height="34" rx="17" fill="#6d5bd0" opacity=".92"/>
+    <path d="M86 436 h428" stroke="#3b2f8f" stroke-width="3" opacity=".4"/>
+    <circle cx="190" cy="300" r="116" fill="#6d5bd0"/>
+    <circle cx="190" cy="300" r="84" fill="none" stroke="#3b2f8f" stroke-width="12" opacity=".55"/>
+    <circle cx="190" cy="300" r="52" fill="none" stroke="#3b2f8f" stroke-width="12" opacity=".55"/>
+    <circle cx="190" cy="300" r="20" fill="#3b2f8f"/>
+    <rect x="190" y="184" width="326" height="232" rx="14" fill="#6d5bd0" opacity=".18"/>
+    <path d="M190 184 H500 Q516 184 516 200 V400 Q516 416 500 416 H190 Z" fill="#6d5bd0"/>
+    <path d="M230 230 H480 M230 270 H480 M230 310 H480 M230 350 H480 M230 390 H480" stroke="#3b2f8f" stroke-width="2" opacity=".35"/>
+  <text x="300" y="540" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1f2937" letter-spacing="2">DECATHLON</text>
+  <text x="300" y="570" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#4b5563">Domyos Yoga Mat 8 mm</text>
+</svg>

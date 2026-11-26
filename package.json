@@ -1,0 +1,20 @@
+{
+  "name": "shopsphere-microservices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ShopSphere - an e-commerce platform built as 7 Node.js microservices (gateway, users, products, cart, orders, payments, notifications) with a web storefront.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/start-all.js",
+    "dev": "node scripts/start-all.js --watch",
+    "check": "node scripts/check-syntax.js",
+    "test": "node scripts/smoke-test.js",
+    "images": "node scripts/generate-images.js",
+    "reset": "node scripts/reset-data.js",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  }
+}

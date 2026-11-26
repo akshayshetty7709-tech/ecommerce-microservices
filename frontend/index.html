@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShopSphere - Microservices Store</title>
+    <meta name="description" content="Demo e-commerce storefront powered by Node.js microservices." />
+    <link rel="icon" href="/images/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#/"><img src="/images/logo.svg" alt="" width="32" height="32" /> ShopSphere</a>
+      <form class="search" data-form="search" role="search">
+        <input id="search-input" type="search" name="q" placeholder="Search phones, laptops, shoes, books..." aria-label="Search products" />
+        <button type="submit" class="btn small">Search</button>
+      </form>
+      <nav id="nav" aria-label="Main"></nav>
+    </header>
+
+    <main id="app" aria-live="polite"></main>
+    <div id="toast" role="status"></div>
+
+    <footer class="footer">
+      ShopSphere is a demo store built with Node.js microservices. Payments are simulated - no real money is charged.
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

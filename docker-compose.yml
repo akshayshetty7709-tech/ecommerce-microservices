@@ -1,0 +1,153 @@
+# ShopSphere - full stack with one command:   docker compose up --build
+# Open http://localhost:8080
+#
+# Only the API gateway publishes a port. The other services are reachable only on the
+# private compose network, so clients can never call them (or /internal endpoints) directly.
+#
+# Secrets come from the .env file next to this file (copy .env.example -> .env).
+
+x-service: &service
+  build:
+    context: .
+  restart: unless-stopped
+  environment: &env
+    NODE_ENV: ${NODE_ENV:-development}
+    JWT_SECRET: ${JWT_SECRET:-dev-only-jwt-secret}
+    INTERNAL_API_KEY: ${INTERNAL_API_KEY:-dev-only-internal-key}
+    SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+    USER_SERVICE_URL: http://user-service:4001
+    PRODUCT_SERVICE_URL: http://product-service:4002
+    CART_SERVICE_URL: http://cart-service:4003
+    ORDER_SERVICE_URL: http://order-service:4004
+    PAYMENT_SERVICE_URL: http://payment-service:4005
+    NOTIFICATION_SERVICE_URL: http://notification-service:4006
+
+services:
+  api-gateway:
+    <<: *service
+    build:
+      context: .
+      args: { SERVICE: api-gateway }
+    ports:
+      - "${GATEWAY_PORT:-8080}:8080"
+    environment:
+      <<: *env
+      API_GATEWAY_PORT: "8080"
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+    depends_on:
+      user-service: { condition: service_healthy }
+      product-service: { condition: service_healthy }
+      cart-service: { condition: service_healthy }
+      order-service: { condition: service_healthy }
+      payment-service: { condition: service_healthy }
+      notification-service: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  user-service:
+    <<: *service
+    build:
+      context: .
+      args: { SERVICE: user-service }
+    environment:
+      <<: *env
+      USER_SERVICE_PORT: "4001"
+    volumes: ["user-data:/data"]
+    healthcheck: &hc
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+process.env.USER_SERVICE_PORT+'/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  product-service:
+    <<: *service
+    build:
+      context: .
+      args: { SERVICE: product-service }
+    environment:
+      <<: *env
+      PRODUCT_SERVICE_PORT: "4002"
+    volumes: ["product-data:/data"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4002/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  cart-service:
+    <<: *service
+    build:
+      context: .
+      args: { SERVICE: cart-service }
+    environment:
+      <<: *env
+      CART_SERVICE_PORT: "4003"
+    volumes: ["cart-data:/data"]
+    depends_on:
+      product-service: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4003/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  order-service:
+    <<: *service
+    build:
+      context: .
+      args: { SERVICE: order-service }
+    environment:
+      <<: *env
+      ORDER_SERVICE_PORT: "4004"
+    volumes: ["order-data:/data"]
+    depends_on:
+      cart-service: { condition: service_healthy }
+      product-service: { condition: service_healthy }
+      user-service: { condition: service_healthy }
+      payment-service: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4004/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  payment-service:
+    <<: *service
+    build:
+      context: .
+      args: { SERVICE: payment-service }
+    environment:
+      <<: *env
+      PAYMENT_SERVICE_PORT: "4005"
+    volumes: ["payment-data:/data"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4005/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  notification-service:
+    <<: *service
+    build:
+      context: .
+      args: { SERVICE: notification-service }
+    environment:
+      <<: *env
+      NOTIFICATION_SERVICE_PORT: "4006"
+    volumes: ["notification-data:/data"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4006/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  user-data:
+  product-data:
+  cart-data:
+  order-data:
+  payment-data:
+  notification-data:

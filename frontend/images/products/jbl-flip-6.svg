@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="JBL Flip 6">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3e6"/><stop offset="1" stop-color="#ffe0c2"/></linearGradient>
+    <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="486" rx="200" ry="20" fill="url(#sh)"/>
+  
+    <path d="M470 270 q56 14 28 100" fill="none" stroke="#1a1a1a" stroke-width="14" stroke-linecap="round"/>
+    <rect x="104" y="218" width="392" height="204" rx="102" fill="#ff7a1a"/>
+    <g fill="#1a1a1a" opacity=".55"><circle cx="150" cy="252" r="5"/><circle cx="172" cy="252" r="5"/><circle cx="194" cy="252" r="5"/><circle cx="216" cy="252" r="5"/><circle cx="238" cy="252" r="5"/><circle cx="260" cy="252" r="5"/><circle cx="282" cy="252" r="5"/><circle cx="304" cy="252" r="5"/><circle cx="326" cy="252" r="5"/><circle cx="348" cy="252" r="5"/><circle cx="370" cy="252" r="5"/><circle cx="392" cy="252" r="5"/><circle cx="414" cy="252" r="5"/><circle cx="436" cy="252" r="5"/><circle cx="150" cy="274" r="5"/><circle cx="172" cy="274" r="5"/><circle cx="194" cy="274" r="5"/><circle cx="216" cy="274" r="5"/><circle cx="238" cy="274" r="5"/><circle cx="260" cy="274" r="5"/><circle cx="282" cy="274" r="5"/><circle cx="304" cy="274" r="5"/><circle cx="326" cy="274" r="5"/><circle cx="348" cy="274" r="5"/><circle cx="370" cy="274" r="5"/><circle cx="392" cy="274" r="5"/><circle cx="414" cy="274" r="5"/><circle cx="436" cy="274" r="5"/><circle cx="150" cy="296" r="5"/><circle cx="172" cy="296" r="5"/><circle cx="194" cy="296" r="5"/><circle cx="216" cy="296" r="5"/><circle cx="238" cy="296" r="5"/><circle cx="260" cy="296" r="5"/><circle cx="282" cy="296" r="5"/><circle cx="304" cy="296" r="5"/><circle cx="326" cy="296" r="5"/><circle cx="348" cy="296" r="5"/><circle cx="370" cy="296" r="5"/><circle cx="392" cy="296" r="5"/><circle cx="414" cy="296" r="5"/><circle cx="436" cy="296" r="5"/><circle cx="150" cy="318" r="5"/><circle cx="172" cy="318" r="5"/><circle cx="194" cy="318" r="5"/><circle cx="216" cy="318" r="5"/><circle cx="238" cy="318" r="5"/><circle cx="260" cy="318" r="5"/><circle cx="282" cy="318" r="5"/><circle cx="304" cy="318" r="5"/><circle cx="326" cy="318" r="5"/><circle cx="348" cy="318" r="5"/><circle cx="370" cy="318" r="5"/><circle cx="392" cy="318" r="5"/><circle cx="414" cy="318" r="5"/><circle cx="436" cy="318" r="5"/></g>
+    <rect x="104" y="346" width="392" height="24" fill="#1a1a1a" opacity=".35"/>
+    <circle cx="300" cy="358" r="9" fill="#fff"/>
+  <text x="300" y="540" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1f2937" letter-spacing="2">JBL</text>
+  <text x="300" y="570" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#4b5563">Flip 6</text>
+</svg>

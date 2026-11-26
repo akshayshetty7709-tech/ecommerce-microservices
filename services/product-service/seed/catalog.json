@@ -1,0 +1,516 @@
+{
+  "categories": [
+    { "slug": "mobiles", "name": "Mobiles", "icon": "📱" },
+    { "slug": "laptops", "name": "Laptops", "icon": "💻" },
+    { "slug": "audio", "name": "Audio", "icon": "🎧" },
+    { "slug": "wearables", "name": "Wearables", "icon": "⌚" },
+    { "slug": "fashion", "name": "Fashion", "icon": "👟" },
+    { "slug": "home-kitchen", "name": "Home & Kitchen", "icon": "🍳" },
+    { "slug": "books", "name": "Books", "icon": "📚" },
+    { "slug": "sports", "name": "Sports & Fitness", "icon": "🏸" }
+  ],
+  "products": [
+    {
+      "id": "iphone-15-128gb",
+      "name": "Apple iPhone 15 (128 GB)",
+      "brand": "Apple",
+      "category": "mobiles",
+      "price": 69900,
+      "mrp": 79900,
+      "rating": 4.6,
+      "ratingCount": 18452,
+      "stock": 25,
+      "image": "/images/products/iphone-15-128gb.svg",
+      "description": "iPhone 15 with Dynamic Island, a 48 MP main camera and USB-C charging.",
+      "specs": {
+        "Display": "6.1-inch Super Retina XDR",
+        "Chip": "A16 Bionic",
+        "Main camera": "48 MP",
+        "Storage": "128 GB",
+        "Connector": "USB-C"
+      },
+      "tags": ["smartphone", "ios", "apple"]
+    },
+    {
+      "id": "samsung-galaxy-s24-256gb",
+      "name": "Samsung Galaxy S24 5G (8 GB / 256 GB)",
+      "brand": "Samsung",
+      "category": "mobiles",
+      "price": 59999,
+      "mrp": 79999,
+      "rating": 4.4,
+      "ratingCount": 9210,
+      "stock": 18,
+      "image": "/images/products/samsung-galaxy-s24-256gb.svg",
+      "description": "Compact Galaxy flagship with Galaxy AI features and a bright Dynamic AMOLED 2X display.",
+      "specs": {
+        "Display": "6.2-inch Dynamic AMOLED 2X",
+        "Main camera": "50 MP",
+        "RAM / Storage": "8 GB / 256 GB",
+        "Battery": "4000 mAh",
+        "OS": "Android with One UI"
+      },
+      "tags": ["smartphone", "android", "samsung", "5g"]
+    },
+    {
+      "id": "oneplus-12r-256gb",
+      "name": "OnePlus 12R (16 GB / 256 GB)",
+      "brand": "OnePlus",
+      "category": "mobiles",
+      "price": 39999,
+      "mrp": 45999,
+      "rating": 4.3,
+      "ratingCount": 12874,
+      "stock": 40,
+      "image": "/images/products/oneplus-12r-256gb.svg",
+      "description": "Performance-focused phone with a 120 Hz AMOLED display, large battery and 100 W fast charging.",
+      "specs": {
+        "Display": "6.78-inch ProXDR AMOLED, 120 Hz",
+        "Processor": "Snapdragon 8 Gen 2",
+        "Battery": "5500 mAh",
+        "Charging": "100 W SUPERVOOC",
+        "RAM / Storage": "16 GB / 256 GB"
+      },
+      "tags": ["smartphone", "android", "oneplus", "5g"]
+    },
+    {
+      "id": "google-pixel-8a-128gb",
+      "name": "Google Pixel 8a (8 GB / 128 GB)",
+      "brand": "Google",
+      "category": "mobiles",
+      "price": 49999,
+      "mrp": 52999,
+      "rating": 4.2,
+      "ratingCount": 3150,
+      "stock": 3,
+      "image": "/images/products/google-pixel-8a-128gb.svg",
+      "description": "Pixel 8a with Google Tensor G3, a smooth 120 Hz OLED display and Google's camera software.",
+      "specs": {
+        "Display": "6.1-inch OLED, 120 Hz",
+        "Chip": "Google Tensor G3",
+        "Main camera": "64 MP",
+        "Battery": "4492 mAh",
+        "RAM / Storage": "8 GB / 128 GB"
+      },
+      "tags": ["smartphone", "android", "google", "pixel"]
+    },
+    {
+      "id": "macbook-air-13-m3",
+      "name": "Apple MacBook Air 13-inch (M3, 8 GB / 256 GB)",
+      "brand": "Apple",
+      "category": "laptops",
+      "price": 104900,
+      "mrp": 114900,
+      "rating": 4.8,
+      "ratingCount": 6420,
+      "stock": 12,
+      "image": "/images/products/macbook-air-13-m3.svg",
+      "description": "Thin, fanless laptop with the Apple M3 chip and a Liquid Retina display.",
+      "specs": {
+        "Display": "13.6-inch Liquid Retina",
+        "Chip": "Apple M3",
+        "Memory": "8 GB unified",
+        "Storage": "256 GB SSD",
+        "Battery": "Up to 18 hours"
+      },
+      "tags": ["laptop", "macos", "apple", "ultrabook"]
+    },
+    {
+      "id": "lenovo-ideapad-slim-3-15",
+      "name": "Lenovo IdeaPad Slim 3 (15.6-inch, Ryzen 5, 16 GB / 512 GB)",
+      "brand": "Lenovo",
+      "category": "laptops",
+      "price": 41990,
+      "mrp": 62990,
+      "rating": 4.1,
+      "ratingCount": 5388,
+      "stock": 30,
+      "image": "/images/products/lenovo-ideapad-slim-3-15.svg",
+      "description": "Everyday Windows laptop for study and work, with a full-HD display and fast SSD storage.",
+      "specs": {
+        "Display": "15.6-inch Full HD",
+        "Processor": "AMD Ryzen 5",
+        "Memory": "16 GB RAM",
+        "Storage": "512 GB SSD",
+        "OS": "Windows 11 Home"
+      },
+      "tags": ["laptop", "windows", "lenovo", "student"]
+    },
+    {
+      "id": "sony-wh-1000xm5",
+      "name": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones",
+      "brand": "Sony",
+      "category": "audio",
+      "price": 26990,
+      "mrp": 34990,
+      "rating": 4.5,
+      "ratingCount": 7733,
+      "stock": 22,
+      "image": "/images/products/sony-wh-1000xm5.svg",
+      "description": "Industry-leading noise cancellation with up to 30 hours of battery life and LDAC hi-res audio.",
+      "specs": {
+        "Type": "Over-ear, wireless",
+        "Noise cancelling": "Yes (dual processors)",
+        "Battery": "Up to 30 hours",
+        "Codec": "LDAC, AAC, SBC",
+        "Weight": "About 250 g"
+      },
+      "tags": ["headphones", "anc", "sony", "wireless"]
+    },
+    {
+      "id": "airpods-pro-2-usbc",
+      "name": "Apple AirPods Pro (2nd generation, USB-C)",
+      "brand": "Apple",
+      "category": "audio",
+      "price": 22990,
+      "mrp": 24900,
+      "rating": 4.7,
+      "ratingCount": 15120,
+      "stock": 35,
+      "image": "/images/products/airpods-pro-2-usbc.svg",
+      "description": "Active Noise Cancellation, Adaptive Transparency and Personalised Spatial Audio in a USB-C MagSafe case.",
+      "specs": {
+        "Chip": "Apple H2",
+        "Noise cancelling": "Active Noise Cancellation",
+        "Case": "MagSafe, USB-C charging",
+        "Water resistance": "IP54 (buds and case)"
+      },
+      "tags": ["earbuds", "anc", "apple", "wireless"]
+    },
+    {
+      "id": "boat-rockerz-450",
+      "name": "boAt Rockerz 450 Bluetooth On-Ear Headphones",
+      "brand": "boAt",
+      "category": "audio",
+      "price": 1499,
+      "mrp": 3990,
+      "rating": 4.1,
+      "ratingCount": 312540,
+      "stock": 120,
+      "image": "/images/products/boat-rockerz-450.svg",
+      "description": "Budget wireless on-ear headphones with 40 mm drivers and up to 15 hours of playback.",
+      "specs": {
+        "Type": "On-ear, wireless",
+        "Drivers": "40 mm",
+        "Playback": "Up to 15 hours",
+        "Connectivity": "Bluetooth"
+      },
+      "tags": ["headphones", "budget", "boat", "wireless"]
+    },
+    {
+      "id": "jbl-flip-6",
+      "name": "JBL Flip 6 Portable Bluetooth Speaker",
+      "brand": "JBL",
+      "category": "audio",
+      "price": 9499,
+      "mrp": 11999,
+      "rating": 4.5,
+      "ratingCount": 8451,
+      "stock": 28,
+      "image": "/images/products/jbl-flip-6.svg",
+      "description": "Rugged, waterproof portable speaker with powerful JBL Pro Sound and PartyBoost pairing.",
+      "specs": {
+        "Playtime": "Up to 12 hours",
+        "Rating": "IP67 waterproof and dustproof",
+        "Pairing": "PartyBoost",
+        "Connectivity": "Bluetooth 5.1"
+      },
+      "tags": ["speaker", "bluetooth", "jbl", "waterproof"]
+    },
+    {
+      "id": "apple-watch-se-2-40mm",
+      "name": "Apple Watch SE (2nd gen, GPS, 40 mm)",
+      "brand": "Apple",
+      "category": "wearables",
+      "price": 26900,
+      "mrp": 29900,
+      "rating": 4.6,
+      "ratingCount": 4120,
+      "stock": 16,
+      "image": "/images/products/apple-watch-se-2-40mm.svg",
+      "description": "Essential Apple Watch with fitness tracking, Crash Detection and safety features.",
+      "specs": {
+        "Size": "40 mm",
+        "Connectivity": "GPS",
+        "Features": "Crash Detection, heart-rate sensor",
+        "Compatibility": "iPhone only"
+      },
+      "tags": ["smartwatch", "apple", "fitness"]
+    },
+    {
+      "id": "samsung-galaxy-watch6-44mm",
+      "name": "Samsung Galaxy Watch6 (Bluetooth, 44 mm)",
+      "brand": "Samsung",
+      "category": "wearables",
+      "price": 22999,
+      "mrp": 36999,
+      "rating": 4.2,
+      "ratingCount": 2390,
+      "stock": 0,
+      "image": "/images/products/samsung-galaxy-watch6-44mm.svg",
+      "description": "Smartwatch with a large AMOLED display, sleep coaching and body-composition tracking.",
+      "specs": {
+        "Size": "44 mm",
+        "Display": "AMOLED",
+        "Connectivity": "Bluetooth",
+        "Sensor": "Samsung BioActive Sensor"
+      },
+      "tags": ["smartwatch", "android", "samsung"]
+    },
+    {
+      "id": "nike-air-force-1-07",
+      "name": "Nike Air Force 1 '07 Men's Shoes",
+      "brand": "Nike",
+      "category": "fashion",
+      "price": 7995,
+      "mrp": 9495,
+      "rating": 4.6,
+      "ratingCount": 5201,
+      "stock": 45,
+      "image": "/images/products/nike-air-force-1-07.svg",
+      "description": "The classic basketball-born sneaker with a leather upper and Nike Air cushioning.",
+      "specs": {
+        "Upper": "Leather",
+        "Cushioning": "Nike Air",
+        "Style": "Low-top sneaker",
+        "Colour shown": "White"
+      },
+      "tags": ["shoes", "sneakers", "nike", "men"]
+    },
+    {
+      "id": "adidas-samba-og",
+      "name": "adidas Samba OG Shoes",
+      "brand": "adidas",
+      "category": "fashion",
+      "price": 9999,
+      "mrp": 10999,
+      "rating": 4.5,
+      "ratingCount": 2760,
+      "stock": 33,
+      "image": "/images/products/adidas-samba-og.svg",
+      "description": "Terrace-style classic with a leather upper, suede T-toe overlay and gum rubber outsole.",
+      "specs": {
+        "Upper": "Leather with suede overlay",
+        "Sole": "Gum rubber outsole",
+        "Style": "Low-top sneaker",
+        "Colour shown": "Black / White"
+      },
+      "tags": ["shoes", "sneakers", "adidas"]
+    },
+    {
+      "id": "levis-511-slim-jeans",
+      "name": "Levi's 511 Slim Fit Men's Jeans",
+      "brand": "Levi's",
+      "category": "fashion",
+      "price": 2399,
+      "mrp": 3999,
+      "rating": 4.3,
+      "ratingCount": 19830,
+      "stock": 80,
+      "image": "/images/products/levis-511-slim-jeans.svg",
+      "description": "Slim through the hip and thigh with a slightly tapered leg, in stretch denim.",
+      "specs": {
+        "Fit": "Slim",
+        "Fabric": "Stretch denim",
+        "Rise": "Mid rise",
+        "Colour shown": "Dark indigo"
+      },
+      "tags": ["jeans", "denim", "levis", "men"]
+    },
+    {
+      "id": "puma-essentials-logo-tee",
+      "name": "PUMA Essentials Logo Men's T-Shirt",
+      "brand": "PUMA",
+      "category": "fashion",
+      "price": 899,
+      "mrp": 1499,
+      "rating": 4.2,
+      "ratingCount": 8765,
+      "stock": 150,
+      "image": "/images/products/puma-essentials-logo-tee.svg",
+      "description": "Everyday crew-neck cotton tee with a PUMA chest logo and a regular fit.",
+      "specs": {
+        "Fit": "Regular",
+        "Neck": "Crew neck",
+        "Fabric": "Cotton",
+        "Colour shown": "Black"
+      },
+      "tags": ["t-shirt", "puma", "men", "casual"]
+    },
+    {
+      "id": "philips-air-fryer-hd9252",
+      "name": "Philips Air Fryer HD9252/90 (4.1 L)",
+      "brand": "Philips",
+      "category": "home-kitchen",
+      "price": 7499,
+      "mrp": 9995,
+      "rating": 4.4,
+      "ratingCount": 24310,
+      "stock": 26,
+      "image": "/images/products/philips-air-fryer-hd9252.svg",
+      "description": "Fry, bake, grill and roast with up to 90% less fat using Philips Rapid Air technology.",
+      "specs": {
+        "Capacity": "4.1 L",
+        "Power": "1400 W",
+        "Technology": "Rapid Air",
+        "Controls": "Analogue dials with timer"
+      },
+      "tags": ["air fryer", "kitchen", "philips", "appliance"]
+    },
+    {
+      "id": "prestige-iris-750w-mixer",
+      "name": "Prestige Iris 750 W Mixer Grinder with 3 Jars",
+      "brand": "Prestige",
+      "category": "home-kitchen",
+      "price": 3199,
+      "mrp": 4995,
+      "rating": 4.1,
+      "ratingCount": 40120,
+      "stock": 60,
+      "image": "/images/products/prestige-iris-750w-mixer.svg",
+      "description": "Powerful 750 W mixer grinder with three stainless steel jars for wet and dry grinding.",
+      "specs": {
+        "Power": "750 W",
+        "Jars": "3 stainless steel jars",
+        "Use": "Wet grinding, dry grinding, mixing"
+      },
+      "tags": ["mixer", "grinder", "kitchen", "prestige"]
+    },
+    {
+      "id": "milton-thermosteel-1l-flask",
+      "name": "Milton Thermosteel Insulated Flask (1 L)",
+      "brand": "Milton",
+      "category": "home-kitchen",
+      "price": 949,
+      "mrp": 1395,
+      "rating": 4.3,
+      "ratingCount": 15602,
+      "stock": 95,
+      "image": "/images/products/milton-thermosteel-1l-flask.svg",
+      "description": "Double-wall stainless steel flask that keeps drinks hot or cold for hours.",
+      "specs": {
+        "Capacity": "1 litre",
+        "Material": "Stainless steel, double wall",
+        "Use": "Hot and cold beverages"
+      },
+      "tags": ["flask", "bottle", "milton", "insulated"]
+    },
+    {
+      "id": "atomic-habits-james-clear",
+      "name": "Atomic Habits by James Clear (Paperback)",
+      "brand": "Penguin Random House",
+      "category": "books",
+      "price": 399,
+      "mrp": 799,
+      "rating": 4.7,
+      "ratingCount": 98321,
+      "stock": 200,
+      "image": "/images/products/atomic-habits-james-clear.svg",
+      "description": "A practical framework for building good habits and breaking bad ones through tiny changes.",
+      "specs": {
+        "Author": "James Clear",
+        "Format": "Paperback",
+        "Language": "English",
+        "First published": "2018"
+      },
+      "tags": ["book", "self-help", "habits", "bestseller"]
+    },
+    {
+      "id": "psychology-of-money-morgan-housel",
+      "name": "The Psychology of Money by Morgan Housel (Paperback)",
+      "brand": "Jaico Publishing House",
+      "category": "books",
+      "price": 299,
+      "mrp": 399,
+      "rating": 4.6,
+      "ratingCount": 64120,
+      "stock": 180,
+      "image": "/images/products/psychology-of-money-morgan-housel.svg",
+      "description": "Timeless lessons on wealth, greed and happiness, told through short stories.",
+      "specs": {
+        "Author": "Morgan Housel",
+        "Format": "Paperback",
+        "Language": "English",
+        "First published": "2020"
+      },
+      "tags": ["book", "finance", "money", "bestseller"]
+    },
+    {
+      "id": "deep-work-cal-newport",
+      "name": "Deep Work by Cal Newport (Paperback)",
+      "brand": "Piatkus",
+      "category": "books",
+      "price": 399,
+      "mrp": 699,
+      "rating": 4.5,
+      "ratingCount": 21456,
+      "stock": 110,
+      "image": "/images/products/deep-work-cal-newport.svg",
+      "description": "Rules for focused success in a distracted world.",
+      "specs": {
+        "Author": "Cal Newport",
+        "Format": "Paperback",
+        "Language": "English",
+        "First published": "2016"
+      },
+      "tags": ["book", "productivity", "focus"]
+    },
+    {
+      "id": "yonex-mavis-350-shuttlecocks",
+      "name": "Yonex Mavis 350 Nylon Shuttlecocks (Pack of 6)",
+      "brand": "Yonex",
+      "category": "sports",
+      "price": 849,
+      "mrp": 1050,
+      "rating": 4.4,
+      "ratingCount": 11870,
+      "stock": 70,
+      "image": "/images/products/yonex-mavis-350-shuttlecocks.svg",
+      "description": "Durable nylon shuttlecocks with a cork base, popular for practice and club play.",
+      "specs": {
+        "Pack": "6 shuttlecocks",
+        "Material": "Nylon skirt, cork base",
+        "Use": "Practice and recreational play"
+      },
+      "tags": ["badminton", "shuttlecock", "yonex"]
+    },
+    {
+      "id": "domyos-yoga-mat-8mm",
+      "name": "Domyos Comfort Yoga Mat (8 mm)",
+      "brand": "Decathlon",
+      "category": "sports",
+      "price": 1299,
+      "mrp": 1499,
+      "rating": 4.3,
+      "ratingCount": 6940,
+      "stock": 55,
+      "image": "/images/products/domyos-yoga-mat-8mm.svg",
+      "description": "Extra-thick 8 mm mat that cushions joints during yoga, stretching and floor exercises.",
+      "specs": {
+        "Thickness": "8 mm",
+        "Use": "Yoga, pilates, floor exercises",
+        "Feature": "Non-slip surface"
+      },
+      "tags": ["yoga", "mat", "fitness", "decathlon"]
+    },
+    {
+      "id": "nivia-storm-football-size-5",
+      "name": "Nivia Storm Football (Size 5)",
+      "brand": "Nivia",
+      "category": "sports",
+      "price": 499,
+      "mrp": 699,
+      "rating": 4.0,
+      "ratingCount": 14230,
+      "stock": 90,
+      "image": "/images/products/nivia-storm-football-size-5.svg",
+      "description": "Machine-stitched size 5 football for training and casual matches.",
+      "specs": {
+        "Size": "5",
+        "Construction": "Machine stitched",
+        "Use": "Training and casual play"
+      },
+      "tags": ["football", "soccer", "nivia", "ball"]
+    }
+  ]
+}

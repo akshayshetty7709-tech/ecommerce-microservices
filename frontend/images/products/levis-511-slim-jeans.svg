@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Levi's 511 Slim Fit Jeans">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf0fa"/><stop offset="1" stop-color="#d3def2"/></linearGradient>
+    <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="486" rx="200" ry="20" fill="url(#sh)"/>
+  
+    <path d="M190 84 H410 L426 470 H316 L300 220 L284 470 H174 Z" fill="#2c4a7c"/>
+    <rect x="190" y="84" width="220" height="34" fill="#16294a" opacity=".55"/>
+    <g fill="#16294a"><rect x="200" y="86" width="14" height="30" rx="3"/><rect x="293" y="86" width="14" height="30" rx="3"/><rect x="386" y="86" width="14" height="30" rx="3"/></g>
+    <circle cx="300" cy="138" r="9" fill="#d6a756"/>
+    <path d="M300 150 V220" stroke="#16294a" stroke-width="4"/>
+    <path d="M204 150 Q240 178 276 150 M396 150 Q360 178 324 150" fill="none" stroke="#16294a" stroke-width="4" opacity=".8"/>
+    <path d="M180 440 H284 M320 440 H420" stroke="#16294a" stroke-width="3" opacity=".6"/>
+  <text x="300" y="540" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1f2937" letter-spacing="2">LEVI'S</text>
+  <text x="300" y="570" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#4b5563">511 Slim Fit Jeans</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Milton Thermosteel Flask 1 L">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f5f8"/><stop offset="1" stop-color="#dfe5ec"/></linearGradient>
+    <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="486" rx="200" ry="20" fill="url(#sh)"/>
+  
+    <rect x="232" y="66" width="136" height="64" rx="22" fill="#d62839"/>
+    <rect x="248" y="40" width="104" height="36" rx="14" fill="#d62839"/>
+    <rect x="212" y="122" width="176" height="352" rx="54" fill="#9aa3ad"/>
+    <rect x="212" y="270" width="176" height="52" fill="#d62839" opacity=".85"/>
+    <rect x="236" y="140" width="22" height="316" rx="11" fill="#fff" opacity=".25"/>
+  <text x="300" y="540" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1f2937" letter-spacing="2">MILTON</text>
+  <text x="300" y="570" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#4b5563">Thermosteel Flask 1 L</text>
+</svg>

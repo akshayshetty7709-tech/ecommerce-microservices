@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Philips Air Fryer HD9252">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f1fc"/><stop offset="1" stop-color="#d0e2f8"/></linearGradient>
+    <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="486" rx="200" ry="20" fill="url(#sh)"/>
+  
+    <rect x="150" y="90" width="300" height="370" rx="56" fill="#1f2937"/>
+    <rect x="150" y="90" width="300" height="110" rx="56" fill="#0b63ce"/>
+    <rect x="150" y="150" width="300" height="50" fill="#0b63ce"/>
+    <circle cx="228" cy="150" r="30" fill="#e5e7eb"/><circle cx="372" cy="150" r="30" fill="#e5e7eb"/>
+    <path d="M228 150 l0 -22 M372 150 l16 -16" stroke="#374151" stroke-width="5" stroke-linecap="round"/>
+    <rect x="186" y="232" width="228" height="190" rx="28" fill="#0f172a"/>
+    <rect x="236" y="262" width="128" height="14" rx="7" fill="#0b63ce" opacity=".7"/>
+    <path d="M236 330 h128" stroke="#1f2937" stroke-width="3"/>
+  <text x="300" y="540" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#1f2937" letter-spacing="2">PHILIPS</text>
+  <text x="300" y="570" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#4b5563">Air Fryer HD9252</text>
+</svg>

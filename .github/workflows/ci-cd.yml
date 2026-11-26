@@ -1,0 +1,164 @@
+# GitHub Actions CI/CD for ShopSphere
+#
+#   pull request  -> test only
+#   push to main  -> test -> build + push 7 images to GHCR -> deploy to your server over SSH
+#
+# Required repository SECRETS (Settings -> Secrets and variables -> Actions):
+#   DEPLOY_HOST         server IP or hostname
+#   DEPLOY_USER         SSH user that can run docker (e.g. "deploy")
+#   DEPLOY_SSH_KEY      private key (PEM) whose public key is in that user's ~/.ssh/authorized_keys
+#   DEPLOY_KNOWN_HOSTS  output of:  ssh-keyscan -t ed25519 YOUR_HOST   (prevents man-in-the-middle)
+# Optional: DEPLOY_PORT (default 22), DEPLOY_PATH (default /opt/shopsphere)
+# Create an Environment named "production" (Settings -> Environments) to add manual approval.
+
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22"
+
+jobs:
+  test:
+    name: Lint and end-to-end test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Syntax and catalog check
+        run: npm run check
+      - name: End-to-end test (boots all 7 services)
+        run: npm test
+
+  build:
+    name: Build and push ${{ matrix.service }}
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: true
+      matrix:
+        service:
+          - api-gateway
+          - user-service
+          - product-service
+          - cart-service
+          - order-service
+          - payment-service
+          - notification-service
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compute lowercase image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/shopsphere-${{ matrix.service }}" >> "$GITHUB_ENV"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          build-args: SERVICE=${{ matrix.service }}
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:latest
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
+
+  deploy:
+    name: Deploy to production
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Copy compose files to the server
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER_: ${{ secrets.DEPLOY_USER }}
+          PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH || '/opt/shopsphere' }}
+        run: |
+          SSH="ssh -i $HOME/.ssh/id_deploy -p $PORT"
+          $SSH "$USER_@$HOST" "mkdir -p '$DEPLOY_PATH'"
+          scp -i "$HOME/.ssh/id_deploy" -P "$PORT" docker-compose.yml docker-compose.prod.yml \
+            "$USER_@$HOST:$DEPLOY_PATH/"
+
+      - name: Pull new images and restart
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER_: ${{ secrets.DEPLOY_USER }}
+          PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH || '/opt/shopsphere' }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USER: ${{ github.actor }}
+          SHA: ${{ github.sha }}
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          # the token is sent on stdin, never on the command line
+          printf '%s' "$GHCR_TOKEN" | ssh -i "$HOME/.ssh/id_deploy" -p "$PORT" "$USER_@$HOST" \
+            "set -euo pipefail
+             cd '$DEPLOY_PATH'
+             test -f .env || { echo 'ERROR: $DEPLOY_PATH/.env is missing (see README section 10)'; exit 1; }
+             docker login ghcr.io -u '$GHCR_USER' --password-stdin
+             export REGISTRY=ghcr.io/$OWNER TAG=$SHA
+             docker compose -f docker-compose.yml -f docker-compose.prod.yml pull
+             docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --remove-orphans
+             docker logout ghcr.io
+             docker image prune -f >/dev/null"
+
+      - name: Wait for the stack to become healthy
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER_: ${{ secrets.DEPLOY_USER }}
+          PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+        run: |
+          # checks the gateway aggregate health from the server itself (gateway port is 8080 by default)
+          for i in $(seq 1 30); do
+            if ssh -i "$HOME/.ssh/id_deploy" -p "$PORT" "$USER_@$HOST" \
+                 "curl -fsS http://127.0.0.1:8080/api/health" ; then
+              echo; echo "Deployment healthy"; exit 0
+            fi
+            echo "waiting for health ($i/30)..."; sleep 5
+          done
+          echo "Deployment did not become healthy" >&2
+          ssh -i "$HOME/.ssh/id_deploy" -p "$PORT" "$USER_@$HOST" \
+            "cd '${{ secrets.DEPLOY_PATH || '/opt/shopsphere' }}' && docker compose ps" || true
+          exit 1
